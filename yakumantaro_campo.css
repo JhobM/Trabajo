@@ -1,0 +1,147 @@
+/* ---- ESTILOS MÓDULO OPERACIONES DE CAMPO ---- */
+
+.campo-card {
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sub-navegación estilo pestañas (Tabs) */
+.sub-nav {
+  display: flex;
+  background: var(--bg2);
+  border-bottom: 2px solid var(--border);
+}
+
+.sub-nav-item {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 16px;
+  font-family: 'Raleway', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px; /* Superponer al borde inferior */
+}
+
+.sub-nav-item:hover {
+  background: rgba(255,255,255,0.4);
+  color: var(--primary-dark);
+}
+
+.sub-nav-item.active {
+  background: var(--primary-light);
+  color: var(--white);
+  border-bottom-color: var(--primary-dark);
+}
+
+.campo-body {
+  padding: 40px 48px;
+  flex: 1;
+}
+
+/* Grid a dos columnas */
+.campo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* --- Panel Izquierdo --- */
+.campo-title-box {
+  background: var(--primary-light);
+  padding: 18px 24px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  text-align: center;
+  border: 2px solid var(--primary-dark);
+  box-shadow: 0 4px 12px rgba(42,122,140,0.15);
+}
+
+.campo-title-box h2 {
+  color: var(--white);
+  font-family: 'Raleway', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.btn-campo {
+  background: var(--white);
+  color: var(--primary-dark);
+  border: 2px solid var(--primary);
+  box-shadow: none;
+}
+
+.btn-campo:hover {
+  background: var(--bg);
+}
+
+/* --- Panel Derecho (Mapa) --- */
+.campo-mapa {
+  background: var(--surface);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.mapa-title {
+  font-family: 'Raleway', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.map-placeholder {
+  flex: 1;
+  background-color: #e5f0f3;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  min-height: 250px;
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.map-overlay {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.map-icon {
+  width: 50px;
+  height: 50px;
+  color: var(--text-muted);
+  transition: color 0.3s, transform 0.3s;
+}
+
+/* Animación cuando se selecciona un lugar */
+.map-icon.active-pin {
+  color: #e74c3c; /* Rojo de marcador de mapa */
+  transform: scale(1.2) translateY(-5px);
+}
+
+#map-text {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .campo-grid { grid-template-columns: 1fr; }
+  .sub-nav { flex-direction: column; }
+}

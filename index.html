@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YakuMantaro - Sistema de Gestión Hídrica</title>
+  <link rel="stylesheet" href="yakumantaro_registro.css">
+  <link rel="stylesheet" href="yakumantaro_admin.css">
+  <link rel="stylesheet" href="yakumantaro_campo.css">
+  <link rel="stylesheet" href="yakumantaro_camp2.css">
+  <link rel="stylesheet" href="yakumantaro_cansultas.css">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a class="nav-item active" href="#" data-target="modulo-autenticacion">
+      <span class="nav-dot"></span>Módulo Autenticación
+    </a>
+    <a class="nav-item" href="#" data-target="modulo-administracion">
+      <span class="nav-dot"></span>Módulo Administración
+    </a>
+    <a class="nav-item" href="#" data-target="modulo-campo">
+      <span class="nav-dot"></span>Módulo Operaciones de Campo
+    </a>
+    <a class="nav-item" href="#" data-target="modulo-adquisicion">
+      <span class="nav-dot"></span>Módulo Adquisición de Datos
+    </a>
+    <a class="nav-item" href="#" data-target="modulo-ia">
+      <span class="nav-dot"></span>Módulo Procesamiento IA
+    </a>
+    <a class="nav-item" href="#" data-target="modulo-consultas">
+      <span class="nav-dot"></span>Módulo Consultas
+    </a>
+    <a class="nav-item" href="#" data-target="modulo-alertas">
+      <span class="nav-dot"></span>Módulo Alertas
+    </a>
+    <a class="nav-item" href="#" data-target="modulo-reporte">
+      <span class="nav-dot"></span>Módulo Reporte
+    </a>
+  </nav>
+
+ <div id="modulo-autenticacion" class="main-container module-section">
+    <div class="register-card">
+      <div class="card-header">
+        <div class="logo-wrap">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="30" fill="#ddeef2" stroke="#2a7a8c" stroke-width="2"/>
+            <path d="M32 10 C32 10, 20 26, 20 36 a12 12 0 0 0 24 0 C44 26 32 10 32 10Z" fill="#2a7a8c" opacity="0.85"/>
+            <path d="M20 44 Q26 40 32 44 Q38 48 44 44" stroke="#5bbcd4" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M22 50 Q28 46 34 50 Q40 54 46 50" stroke="#7dd4e8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M14 56 L26 38 L32 46 L38 34 L50 56Z" fill="#3a9ab0" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>YakuMantaro</h1>
+          <p>Sistema de Gestión Hídrica</p>
+        </div>
+        <div class="register-title">REGISTRO</div>
+      </div>
+
+      <div class="card-body">
+        <hr class="divider">
+        <form onsubmit="handleRegister(event)">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="usuario">Usuario</label>
+              <div class="input-wrap">
+                <input type="text" id="usuario" placeholder="Ingrese su nombre de usuario">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="password">Contraseña</label>
+              <div class="input-wrap">
+                <input type="password" id="password" placeholder="Ingrese su contraseña">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="confirm">Confirmar Contraseña</label>
+              <div class="input-wrap">
+                <input type="password" id="confirm" placeholder="Confirme su contraseña">
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label>DNI &amp; Rol</label>
+              <div class="dni-row">
+                <div class="input-wrap">
+                  <input type="number" id="dni" placeholder="Nº DNI">
+                </div>
+                <select id="rol">
+                  <option value="">Seleccionar rol...</option>
+                  <option value="agricultor">Agricultor</option>
+                  <option value="admin">Administrador</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="submit-wrap">
+              <button type="submit" class="btn-register">Registrarse</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="modulo-administracion" class="main-container admin-layout module-section" style="display: none;">
+    <div class="register-card admin-card">
+      <div class="card-header admin-header">
+        <div class="brand-text">
+          <h1>Usuarios Registrados</h1>
+          <p>Panel de Control</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="table-container">
+          <table class="users-table">
+            <thead>
+              <tr><th>Usuario</th><th>Contraseña</th><th>Rol</th></tr>
+            </thead>
+            <tbody id="tabla-usuarios"></tbody>
+          </table>
+        </div>
+        <div class="action-panel">
+          <button id="btn-cerrar-sesion" class="btn-register btn-logout" disabled>Cerrar Sesión al Usuario</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modulo-campo" class="main-container module-section" style="display: none;">
+    <div class="register-card campo-card">
+      
+      <div class="sub-nav">
+        <button class="sub-nav-item active" data-subtarget="sub-fuente">Registrar fuente de agua</button>
+        <button class="sub-nav-item" data-subtarget="sub-consumo">Registrar consumo</button>
+      </div>
+
+      <div id="sub-fuente" class="card-body campo-body">
+        <div class="campo-grid">
+          
+          <div class="campo-form">
+            <div class="campo-title-box">
+              <h2>REGISTRAR FUENTE DE AGUA</h2>
+            </div>
+
+            <form onsubmit="handleRegistrarFuente(event)">
+              <div class="form-group">
+                <label for="nombre-fuente">Nombre de fuente</label>
+                <div class="input-wrap">
+                  <input type="text" id="nombre-fuente" placeholder="Ej. Río Mantaro" required>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 15px;">
+                <label for="tipo-fuente">Tipo de fuente</label>
+                <div class="input-wrap">
+                  <select id="tipo-fuente" required>
+                    <option value="">Seleccione...</option>
+                    <option value="rio">Río</option>
+                    <option value="manantial">Manantial</option>
+                    <option value="pozo">Pozo</option>
+                    <option value="canal">Canal</option>
+                    <option value="reservorio">Reservorio</option>
+                    <option value="captacion">Captación pluvial</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="submit-wrap" style="justify-content: flex-start; margin-top: 25px;">
+                <button type="submit" class="btn-register btn-campo">Registrar Fuente</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="campo-mapa">
+            <h3 class="mapa-title">Seleccionar Lugar</h3>
+            
+            <div class="form-group">
+              <label for="departamento-fuente">Departamento del Perú</label>
+              <div class="input-wrap">
+                <select id="departamento-fuente" required>
+                  <option value="">Seleccione el departamento...</option>
+                  <option value="Amazonas">Amazonas</option>
+                  <option value="Ancash">Áncash</option>
+                  <option value="Apurimac">Apurímac</option>
+                  <option value="Arequipa">Arequipa</option>
+                  <option value="Ayacucho">Ayacucho</option>
+                  <option value="Cajamarca">Cajamarca</option>
+                  <option value="Callao">Callao</option>
+                  <option value="Cusco">Cusco</option>
+                  <option value="Huancavelica">Huancavelica</option>
+                  <option value="Huanuco">Huánuco</option>
+                  <option value="Ica">Ica</option>
+                  <option value="Junin">Junín</option>
+                  <option value="La Libertad">La Libertad</option>
+                  <option value="Lambayeque">Lambayeque</option>
+                  <option value="Lima">Lima</option>
+                  <option value="Loreto">Loreto</option>
+                  <option value="Madre de Dios">Madre de Dios</option>
+                  <option value="Moquegua">Moquegua</option>
+                  <option value="Pasco">Pasco</option>
+                  <option value="Piura">Piura</option>
+                  <option value="Puno">Puno</option>
+                  <option value="San Martin">San Martín</option>
+                  <option value="Tacna">Tacna</option>
+                  <option value="Tumbes">Tumbes</option>
+                  <option value="Ucayali">Ucayali</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="map-placeholder">
+              <div class="map-overlay">
+                <svg id="map-pin" class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span id="map-text">Esperando ubicación geográfica...</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+<div id="sub-consumo" class="card-body campo-body" style="display: none;">
+        <div class="campo-grid">
+          
+          <div class="campo-form">
+            <div class="campo-title-box" style="background: var(--nav-hover);">
+              <h2>REGISTRAR CONSUMO DE AGUA</h2>
+            </div>
+            <form onsubmit="handleRegistrarConsumo(event)">
+              <div class="form-group">
+                <label for="responsable-consumo">Responsable</label>
+                <div class="input-wrap">
+                  <select id="responsable-consumo" required>
+                    <option value="">Seleccione al responsable...</option>
+                    <option value="Juan Pérez">Juan Pérez</option>
+                    <option value="María Rojas">María Rojas</option>
+                    <option value="Carlos Gómez">Carlos Gómez</option>
+                    <option value="Asociación Regantes Sicaya">Asociación Regantes Sicaya</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                <div class="form-group">
+                  <label for="sector-consumo">Sector</label>
+                  <div class="input-wrap">
+                    <select id="sector-consumo" required>
+                      <option value="">Seleccione...</option>
+                      <option value="Sicaya">Sicaya</option>
+                      <option value="El Tambo">El Tambo</option>
+                      <option value="Chilca">Chilca</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="tipo-consumo">Tipo de Uso</label>
+                  <div class="input-wrap">
+                    <select id="tipo-consumo" required>
+                      <option value="">Seleccione...</option>
+                      <option value="Agrícola">Agrícola</option>
+                      <option value="Doméstico">Doméstico</option>
+                      <option value="Industrial">Industrial</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 15px;">
+                <label for="fecha-consumo">Fecha de Registro</label>
+                <div class="input-wrap">
+                  <input type="date" id="fecha-consumo" required>
+                </div>
+              </div>
+
+              <div class="submit-wrap" style="justify-content: flex-start; margin-top: 25px;">
+                <button type="submit" class="btn-register btn-campo">Guardar Consumo</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="campo-mapa">
+            <h3 class="mapa-title">Últimos Registros</h3>
+            <div id="lista-consumos" class="lista-consumos">
+              <div class="consumo-card">
+                <div class="consumo-header">
+                  <span class="consumo-badge badge-agricola">Agrícola</span>
+                  <span class="consumo-fecha">14-05-2026</span>
+                </div>
+                <div class="consumo-body">
+                  <strong>Responsable:</strong> Juan Pérez<br>
+                  <strong>Sector:</strong> Sicaya
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="modulo-consultas" class="main-container module-section" style="display: none;">
+    <div class="register-card consultas-card">
+      
+      <div class="sub-nav">
+        <button class="sub-nav-item active" data-subtarget="sub-prediccion">Consultar Predicción</button>
+        <button class="sub-nav-item" data-subtarget="sub-patrones">Consultar Patrones</button>
+      </div>
+
+      <div id="sub-prediccion" class="card-body campo-body">
+        <div class="consultas-grid">
+          
+          <div class="campo-form form-panel">
+            <div class="campo-title-box">
+              <h2>PANEL DE CONSULTA</h2>
+            </div>
+            <form id="form-prediccion" onsubmit="handleGenerarPrediccion(event)">
+              
+              <div class="form-group">
+                <label>Zona Geográfica</label>
+                <div class="input-wrap">
+                  <select id="zona-geo" required>
+                    <option value="">Seleccione...</option>
+                    <option value="Sicaya">Sicaya</option>
+                    <option value="El Tambo">El Tambo</option>
+                    <option value="Chupaca">Chupaca</option>
+                    <option value="Jauja">Jauja</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 15px;">
+                <label>Tipo de Predicción</label>
+                <div class="input-wrap">
+                  <select id="tipo-pred" required>
+                    <option value="Disponibilidad">Disponibilidad Hídrica</option>
+                    <option value="Demanda">Demanda Agrícola</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 15px;">
+                <label>Horizonte Temporal</label>
+                <div class="input-wrap">
+                  <select id="horizonte-temp" required>
+                    <option value="3">Próximos 3 meses</option>
+                    <option value="6" selected>Próximos 6 meses</option>
+                    <option value="12">Próximo año</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 20px;">
+                <label>Variables Climáticas (IA)</label>
+                <div class="checkbox-group">
+                  <label class="check-pill">
+                    <input type="checkbox" checked> <span class="pill-text">Lluvias</span>
+                  </label>
+                  <label class="check-pill">
+                    <input type="checkbox" checked> <span class="pill-text">Temperatura</span>
+                  </label>
+                  <label class="check-pill">
+                    <input type="checkbox" checked> <span class="pill-text">Humedad</span>
+                  </label>
+                  <label class="check-pill">
+                    <input type="checkbox"> <span class="pill-text">Caudal histórico</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="submit-wrap" style="margin-top: 25px;">
+                <button type="submit" class="btn-register btn-campo" id="btn-generar" style="width: 100%;">
+                  Generar Predicción IA
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="resultado-panel">
+            <h3 class="mapa-title">RESULTADO PREDICTIVO</h3>
+            
+            <div id="prediccion-empty" class="empty-state">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--border); margin-bottom: 10px;">
+                <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"></path>
+              </svg>
+              <p>Configure los parámetros y genere la predicción para visualizar los resultados.</p>
+            </div>
+
+            <div id="prediccion-dashboard" style="display: none;">
+              
+              <div class="metricas-grid">
+                <div class="metrica-card">
+                  <span class="metrica-label">Riesgo de Escasez</span>
+                  <div class="metrica-valor riesgo-alto" id="resultado-riesgo">ALTO</div>
+                </div>
+                <div class="metrica-card">
+                  <span class="metrica-label">Confianza IA</span>
+                  <div class="metrica-valor">92.4%</div>
+                </div>
+                <div class="metrica-card">
+                  <span class="metrica-label">Vol. Proyectado</span>
+                  <div class="metrica-valor">4.2 HM³</div>
+                </div>
+              </div>
+
+              <div class="grafico-container">
+                <h4 id="titulo-grafico" style="margin-bottom: 15px; color: var(--primary-dark);">Disponibilidad Hídrica</h4>
+                
+                <div id="contenedor-barras" class="barras-scroll">
+                </div>
+
+              </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div id="sub-patrones" class="card-body campo-body" style="display: none;">
+        <div class="campo-title-box"><h2>CONSULTAR PATRONES</h2></div>
+        <p style="text-align:center; padding: 40px; color: var(--text-muted);">Módulo de patrones en construcción...</p>
+      </div>
+
+    </div>
+  </div>
+
+  <svg class="wave-bg" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 80 C360 160, 720 0, 1080 80 C1260 120 1380 60 1440 80 L1440 200 L0 200Z" fill="#2a7a8c"/>
+  </svg>
+
+  <script src="yakumantaro_app.js"></script>
+</body>
+</html>

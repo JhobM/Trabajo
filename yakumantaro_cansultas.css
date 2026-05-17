@@ -1,0 +1,157 @@
+/* ---- ESTILOS SUBMÓDULO: CONSULTAS PREDICTIVAS ---- */
+
+.consultas-grid {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 24px;
+}
+
+/* Checkboxes modernos (Pills) */
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.check-pill input {
+  display: none; /* Ocultamos el cuadrito nativo */
+}
+
+.check-pill .pill-text {
+  display: inline-block;
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.check-pill input:checked + .pill-text {
+  background: var(--primary-light);
+  border-color: var(--primary-light);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(58,154,176,0.3);
+}
+
+/* Panel de Resultados */
+.resultado-panel {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 15px;
+  padding: 40px 20px;
+}
+
+/* Tarjetas de Métricas */
+.metricas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.metrica-card {
+  background: var(--white);
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  border: 1px solid var(--border);
+}
+
+.metrica-label {
+  display: block;
+  font-family: 'Raleway', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.metrica-valor {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+/* Colores de riesgo */
+.riesgo-alto { color: #e74c3c; }
+.riesgo-medio { color: #f39c12; }
+.riesgo-bajo { color: #27ae60; }
+
+/* Gráfico de barras horizontales */
+.grafico-container {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+.mes-label {
+  width: 35px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.bar-track {
+  flex-grow: 1;
+  height: 10px;
+  background: var(--surface);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  width: 0%; /* Inicia en 0 para animarlo con JS si se desea */
+  transition: width 1s ease-out;
+}
+
+.mes-valor {
+  width: 35px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .consultas-grid { grid-template-columns: 1fr; }
+  .metricas-grid { grid-template-columns: 1fr; }
+}
+.barras-scroll {
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+.barras-scroll::-webkit-scrollbar { width: 5px; }
+.barras-scroll::-webkit-scrollbar-thumb { background-color: var(--border); border-radius: 5px; }

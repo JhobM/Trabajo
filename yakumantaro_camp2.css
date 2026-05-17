@@ -1,0 +1,86 @@
+/* ---- ESTILOS SUBMÓDULO: REGISTRAR CONSUMO ---- */
+
+/* Ajuste para el input de fecha (calendario nativo) */
+input[type="date"] {
+  font-family: 'Source Sans 3', sans-serif;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Área del historial de consumos */
+.lista-consumos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+/* Estilo de la Tarjeta en lugar de Tabla */
+.consumo-card {
+  background: var(--white);
+  border-radius: 8px;
+  border-left: 5px solid var(--primary-light);
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.consumo-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(42,122,140,0.15);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.consumo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.consumo-badge {
+  font-family: 'Raleway', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: var(--white);
+}
+
+.badge-agricola { background-color: #27ae60; }
+.badge-domestico { background-color: #2980b9; }
+.badge-industrial { background-color: #f39c12; }
+.badge-default { background-color: var(--primary); }
+
+.consumo-fecha {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.consumo-body {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.consumo-body strong {
+  color: var(--primary-dark);
+}
+
+/* Personalizar scrollbar de la lista */
+.lista-consumos::-webkit-scrollbar {
+  width: 6px;
+}
+.lista-consumos::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 10px;
+}
